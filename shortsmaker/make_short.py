@@ -38,8 +38,12 @@ DEFAULT_VOICE = "en-US-AndrewMultilingualNeural"  # warm, natural male narrator
 GENRE_VOICES = [
     ({"scary stories", "horror story", "creepy"}, "en-US-ChristopherNeural"),
     ({"wholesome", "emotional", "faith in humanity"}, "en-US-AvaMultilingualNeural"),
-    ({"revenge", "karma", "entitled people", "work stories", "office"}, "en-US-BrianMultilingualNeural"),
+    ({"revenge", "karma", "entitled people", "work stories", "office", "malicious compliance",
+      "petty revenge", "am i wrong", "family drama", "relationship drama", "confession"},
+     "en-US-BrianMultilingualNeural"),
 ]
+# A story can set "voice" directly so the narrator's voice matches the character
+# (e.g. "en-US-AvaMultilingualNeural" for a female narrator).
 
 
 def voice_for(story):
@@ -213,7 +217,7 @@ def pick_gameplay(duration):
             print(f"  background: {clip.name} @ {start:.0f}s")
             return clip, start
     if clips:
-        print("  background: clips in backgrounds/ are shorter than the story; using generated one")
+        print("  background: every clip in backgrounds/ is shorter than the story")
     return None, 0
 
 
@@ -381,17 +385,16 @@ def render(story_text, hook, out_dir, W, H, voice, rate, seed=None):
         hook_seconds = min(3.2, words[min(len(words) - 1, 12)][1] if words else 3)
         build_ass(words, hook, W, H, hook_seconds, ass)
 
-        # mostly gameplay when you have it, sometimes a generated sim, for variety
-        clip, start = pick_gameplay(dur) if random.random() < 0.75 else (None, 0)
+        # Minecraft parkour gameplay only. (render_balls / render_plinko are kept in this
+        # file but no longer used.)
+        clip, start = pick_gameplay(dur)
+        if clip is None:
+            raise SystemExit(
+                "No usable gameplay clip: add Minecraft parkour footage (longer than the story) "
+                "to backgrounds/, or a link in backgrounds/sources.txt.")
         global LAST_BG
         LAST_BG = clip
-        if clip is None:
-            bg = td / "bg.mp4"
-            sim = random.choice([render_balls, render_plinko])
-            sim(dur, W, H, bg, seed=seed)
-            bg_input = ["-i", str(bg)]
-        else:
-            bg_input = ["-ss", f"{start:.2f}", "-i", str(clip)]
+        bg_input = ["-ss", f"{start:.2f}", "-i", str(clip)]
 
         music = pick_music()
         inputs = bg_input + ["-i", str(voice_path)]

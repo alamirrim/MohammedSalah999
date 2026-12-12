@@ -61,10 +61,10 @@ jobs:
           if [ -n "${{ github.event.inputs.stories }}" ]; then
             files="${{ github.event.inputs.stories }}"
           else
-            # on push: only stories added/changed in this push (all of them if none changed)
+            # on push: only top-level stories added/changed in this push (stories/archive/ is never rendered)
             before="${{ github.event.before }}"
             if [ -n "$before" ] && git cat-file -e "$before" 2>/dev/null; then
-              files=$(git diff --name-only --diff-filter=AM "$before" "${{ github.sha }}" -- 'stories/*.json' | tr '\n' ' ')
+              files=$(git diff --name-only --diff-filter=AM "$before" "${{ github.sha }}" -- ':(glob)stories/*.json' | tr '\n' ' ')
             fi
             [ -z "$files" ] && files="stories/*.json"
           fi

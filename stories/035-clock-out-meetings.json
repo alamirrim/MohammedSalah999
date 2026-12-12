@@ -1,0 +1,16 @@
+{
+  "id": "035-clock-out-meetings",
+  "title": "I Clocked Out for My Manager's Meetings… Payroll Found 200 Hours",
+  "hook": "I clocked out for my manager's meetings, just like her rule said.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "story": "My manager made us clock out every time we went to the bathroom. Two minutes, off the clock, unpaid. Her exact words were, \"If you're away from your desk, you're not working.\" So I took her at her word. Because every morning, she pulled our call center team into a meeting. Forty-five minutes. Sometimes an hour. Away from our desks. So I clocked out for every one of them, and told the team the rule, word for word. By the end of the month, all twelve of us were clocking out for her meetings. But then she wrote me up. For \"encouraging time theft.\" And the write-up went straight to HR, along with the payroll report. So payroll had a question. Why was a team of twelve missing almost two hundred hours? HR pulled up her meeting calendar. Every missing hour matched one of her meetings. She was moved off the team that week. Then HR asked me to rewrite the break rules. So I did. Bathroom breaks are paid now. But I kept one rule: managers clock out for any meeting longer than thirty minutes. Am I wrong?",
+  "description": "She wanted us off the clock whenever we left our desks. So we were. Was I wrong?",
+  "tags": [
+    "malicious compliance",
+    "work stories",
+    "am i wrong",
+    "call center",
+    "storytime"
+  ],
+  "pinned_comment": "Is the new manager rule fair or petty? 👇"
+}

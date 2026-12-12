@@ -1,7 +1,7 @@
 # The Playbook: Faceless Story Shorts → Real Money
 
 A step-by-step plan for a faceless channel that posts short, addictive story videos
-(narration + big captions + gameplay or "satisfying" background) on YouTube Shorts,
+(narration + big captions + Minecraft parkour background) on YouTube Shorts,
 TikTok, Instagram Reels and Facebook Reels, and earns from all four.
 
 ---
@@ -12,9 +12,9 @@ TikTok, Instagram Reels and Facebook Reels, and earns from all four.
 |---|---|
 | YouTube Shorts pays about **$0.03–$0.10 per 1,000 views**. | 1 million views ≈ $30–$100. An iPhone (~$1,000) takes roughly **10–20 million monetized views**. |
 | YouTube monetization needs **1,000 subscribers + 10M Shorts views in 90 days** (or 4,000 long-form watch hours). | You earn **$0** until you qualify. Expect 2–6 months of daily posting. |
-| TikTok Creator Rewards pays about **$0.40–$1.00 per 1,000** views, but only on videos **over 60 seconds**, and needs 10k followers + 100k views/30 days, age 18+, and a supported country. | That's why every story here runs 60–75 seconds. Check that your country is eligible. |
+| TikTok Creator Rewards pays about **$0.40–$1.00 per 1,000** views, but only on videos **over 60 seconds**, and needs 10k followers + 100k views/30 days, age 18+, and a supported country. | Stories now run 55–65 seconds. Only the ones that land over 60s count for TikTok rewards; aim for the top of the word range when TikTok matters. Check that your country is eligible. |
 | Long-form YouTube (8+ min) pays **$2–$5 per 1,000** in this niche. | Once a few Shorts pop, post **story compilations** (`--long`). This is where the real money is. |
-| Since **July 2025/2026, YouTube refuses to monetize "inauthentic" content**: mass-produced, template-identical, low-effort AI videos. Review happens **channel-wide**. | Don't spam 20 identical videos a day. Original stories, varied backgrounds, real editing choices. Details in section 5. |
+| Since **July 2025/2026, YouTube refuses to monetize "inauthentic" content**: mass-produced, template-identical, low-effort AI videos. Review happens **channel-wide**. | Don't spam 20 identical videos a day. Original stories, varied conflicts and voices, real editing choices. Details in section 5. |
 
 **Honest timeline:** month 1 = learning, mostly small views. Month 2–3 = one video pops
 (100k–1M+), subs jump. Month 3–6 = monetization. The people who make money are the ones
@@ -27,13 +27,18 @@ who post every day for 90 days. Most quit in week 3.
 1. **Hook in the first second.** The first spoken line and the white hook card say the
    most shocking part of the story. No intros, no "hey guys".
 2. **Big word-by-word captions**, current word in yellow. People watch on mute and read along.
-3. **Hypnotic background** (gameplay or the generated bouncing-ball sim) keeps eyes busy so
-   the brain stays for the story.
-4. **Twist ending**, and where possible a **loop**: the last line flows back into the first
-   (see `001-sister-wedding`), so viewers re-watch without noticing. Replays boost reach.
-5. **60–75 seconds**: long enough for TikTok rewards, short enough to finish.
-6. **"Part 2" bait.** End some stories with an open door (`008-basement-door`). Comments
-   asking for part 2 = a guaranteed audience for the next video.
+3. **Minecraft parkour background**, every video, from a different point in the footage.
+   It keeps eyes busy so the brain stays for the story.
+4. **Conflict that splits viewers.** Every story is a dispute where people will argue about
+   who's right in the comments. Arguing in the comments = engagement = reach.
+5. **A flip around 30 seconds** that changes who seems to be in the wrong, so viewers who
+   already picked a side have to stay to the end.
+6. **End on "Am I wrong?" or a part 2 cliffhanger.** No like/subscribe line. The question
+   *is* the call to action.
+7. **55–65 seconds** (150–190 words).
+
+The first 33 stories (wholesome, creepy, twist endings) are kept in `stories/archive/`
+and are never re-rendered.
 
 ---
 
@@ -50,8 +55,8 @@ creation breaks their terms (it gets channels banned). Do this yourself:
 4. **Profile picture:** `branding/profile_picture.png`. **Banner:** `branding/banner.png`.
    To make them for another name: `python branding/make_branding.py "Your Name"`.
 5. **Channel description:**
-   > A new story with a twist, every single day. Wholesome, creepy, petty revenge: you
-   > won't see the ending coming. All stories are fictional and written for entertainment.
+   > Family drama, petty revenge, entitled people and "am I wrong?" stories. A new one
+   > every day: you decide who's right. All stories are fictional and written for entertainment.
 6. **Verify the channel** (YouTube Studio → Settings → Channel → Feature eligibility →
    phone). This unlocks custom thumbnails and longer videos.
 7. Make the **same name on TikTok, Instagram and Facebook** with the same picture.
@@ -65,7 +70,7 @@ creation breaks their terms (it gets channels banned). Do this yourself:
 ```bash
 # one-time: install Python 3.12 + ffmpeg, then:
 pip install -r requirements.txt
-python shortsmaker/make_short.py stories/*.json      # makes all 12 videos into out/
+python shortsmaker/make_short.py stories/*.json      # renders the current stories into out/
 ```
 Each `out/<story>/` folder has `video.mp4`, `cover.jpg` and `upload.txt`
 (title, description, tags and settings, ready to copy and paste).
@@ -74,12 +79,15 @@ Each `out/<story>/` folder has `video.mp4`, `cover.jpg` and `upload.txt`
 Repo → **Actions** → **Render videos** → **Run workflow**. When it finishes, download the
 `videos` zip at the bottom of the run page. It also runs automatically when you add a story.
 
-### Use Roblox / Minecraft gameplay (recommended after the first week)
-Record **your own** 20–30 minutes of a parkour/obby game with OBS (free). No talking,
-1080p. Drop the file in `backgrounds/`. The script picks a random slice for each video.
-**Never download someone else's gameplay from YouTube**: that's "reused content" and gets
-you demonetized and copyright-struck. Roblox's terms allow you to monetize videos of your
-own gameplay. Mix it up: some videos on gameplay, some on the ball sim.
+### Gameplay background (required)
+Every video uses Minecraft parkour gameplay. Rendering **stops with an error** if there's no
+clip, or no clip longer than the story. The cloud renderer downloads the clips listed in
+`backgrounds/sources.txt` (`<Google Drive or .mp4 link> | <credit>`); on your computer, drop
+the file into `backgrounds/`. Each video starts from a random point in the footage, and the
+credit is added to `upload.txt` automatically.
+Only use gameplay you recorded yourself, or footage whose creator explicitly allows reuse.
+**Never rip someone else's normal gameplay video**: that's "reused content" and gets you
+demonetized and copyright-struck.
 
 ### Music (optional)
 Put royalty-free tracks in `music/` (YouTube Studio → Audio Library is free and safe).
@@ -124,7 +132,7 @@ usually "No"; realistic fake footage of real-looking people or events is "Yes") 
 - **Original stories only.** Don't copy Reddit posts word for word or re-upload other
   channels' videos. Use the stories here, write your own, or have AI draft them and then
   **edit them yourself**.
-- **Vary things.** Rotate voices (`--voice`), backgrounds, story types. Never post 50
+- **Vary things.** Rotate voices (`--voice` or a story's `voice` field), conflict types, characters and settings. Never post 50
   near-identical videos. YouTube judges the **whole channel**.
 - **1–3 posts a day, max.** Spamming gets you flagged as mass-produced.
 - **No fake "true story" claims.** Description says it's fiction. Never use real people's names.
@@ -136,23 +144,49 @@ usually "No"; realistic fake footage of real-looking people or events is "Yes") 
 
 ## 6. Writing new stories (the real skill)
 
-Copy any file in `stories/`, change the `id` (e.g. `013-...`), title, hook, story, tags.
+Copy a file in `stories/`, change the `id` (next number, e.g. `036-...`), title, hook,
+story, tags. Finished or retired stories go in `stories/archive/` (never rendered).
 
-**Formula:** Hook (most shocking line) → context in 2 sentences → escalation → twist →
-one-line ending that loops or teases a part 2. **200–230 words** = 62–72 seconds (over 60s so TikTok Creator Rewards counts it).
+**Story types** (pick conflicts that split viewers on who's right; no wholesome or creepy
+for now):
+- "Am I wrong?" dilemmas
+- Petty revenge
+- Family / relationship drama
+- Confessions
+- Entitled people
+- Malicious compliance (following a bad rule exactly, until it backfires)
+
+**Structure:**
+1. **Title card (`hook`)**: the conflict in one first-person sentence, **12 words max**.
+2. **First spoken line**: the most shocking *specific* detail (an amount, a place, an exact
+   quote), not a summary.
+3. **Setup in 2 sentences.**
+4. **A but/so chain**: every 2–3 sentences, a new problem or reveal ("But…", "So…").
+   Never "and then".
+5. **One flip around 30 seconds** that changes who seems in the wrong.
+6. **End on a question that splits viewers** ("Am I wrong?") **or a part 2 cliffhanger.**
+   No like/subscribe line.
+7. **150–190 words** (about 55–65 seconds). Original and fictional, no real names or brands.
+   `upload.txt` already says the story is fiction.
+
+**Voice:** genre tags pick the voice. Set `"voice"` in the JSON so it matches the
+narrator: `en-US-AvaMultilingualNeural` (female), `en-US-BrianMultilingualNeural` or
+`en-US-AndrewMultilingualNeural` (male).
 
 **Prompt to give Claude (or any AI) for a batch, then edit what comes back:**
-> Write 7 original, fictional short stories for 60–75 second narrated YouTube Shorts.
-> 200–230 words each. First person, simple spoken English, short sentences. The first
-> sentence must be the most shocking part of the story. Each needs a twist ending nobody
-> sees coming, and the final line should loop back into the first line or tease a part 2.
-> Mix the genres: 2 wholesome, 2 creepy (no gore), 2 petty revenge/karma, 1 workplace.
-> No real people or brands. For each, also give: a YouTube title under 70 characters with
-> a curiosity gap, a 10-word on-screen hook, 5 tags, and a pinned-comment question.
-> Output as JSON matching this example: <paste one file from stories/>
+> Write 7 original, fictional first-person stories for narrated 55–65 second Shorts,
+> 150–190 words each, simple spoken English. Types: "am I wrong?" dilemmas, petty revenge,
+> family/relationship drama, confessions, entitled people, malicious compliance; each must
+> split viewers on who's right. Open with the most shocking specific detail, set up in 2
+> sentences, then a but/so chain with a new problem or reveal every 2–3 sentences (never
+> "and then"), one flip around 30 seconds that changes who seems in the wrong, and end on
+> "Am I wrong?" or a part 2 cliffhanger. No like/subscribe line, no real names or brands.
+> For each, also give: a title under 70 characters, a title card (the conflict in one
+> first-person sentence, 12 words max), 5 tags, a narrator voice, and a pinned-comment
+> question. Output as JSON matching this example: <paste one file from stories/>
 
-**Titles that work:** a curiosity gap plus stakes. "My Landlord Had ONE Rule… I Broke It
-on Night One." Use CAPS on 1–2 words, an ellipsis, and at most one emoji.
+**Titles that work:** the conflict plus stakes. "I Clocked Out for My Manager's Meetings…
+Payroll Found 200 Hours." Use CAPS on 1–2 words, an ellipsis, and at most one emoji.
 
 ---
 
