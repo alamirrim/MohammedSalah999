@@ -12,7 +12,7 @@ TikTok, Instagram Reels and Facebook Reels, and earns from all four.
 |---|---|
 | YouTube Shorts pays about **$0.03–$0.10 per 1,000 views**. | 1 million views ≈ $30–$100. An iPhone (~$1,000) takes roughly **10–20 million monetized views**. |
 | YouTube monetization needs **1,000 subscribers + 10M Shorts views in 90 days** (or 4,000 long-form watch hours). | You earn **$0** until you qualify. Expect 2–6 months of daily posting. |
-| TikTok Creator Rewards pays about **$0.40–$1.00 per 1,000** views, but only on videos **over 60 seconds**, and needs 10k followers + 100k views/30 days, age 18+, and a supported country. | Stories now run 55–65 seconds. Only the ones that land over 60s count for TikTok rewards; aim for the top of the word range when TikTok matters. Check that your country is eligible. |
+| TikTok Creator Rewards pays about **$0.40–$1.00 per 1,000** views, but only on videos **over 60 seconds**, and needs 10k followers + 100k views/30 days, age 18+, and a supported country. | Stories are 165–185 words, so most land just over 60 seconds. Check that your country is eligible. |
 | Long-form YouTube (8+ min) pays **$2–$5 per 1,000** in this niche. | Once a few Shorts pop, post **story compilations** (`--long`). This is where the real money is. |
 | Since **July 2025/2026, YouTube refuses to monetize "inauthentic" content**: mass-produced, template-identical, low-effort AI videos. Review happens **channel-wide**. | Don't spam 20 identical videos a day. Original stories, varied conflicts and voices, real editing choices. Details in section 5. |
 
@@ -35,7 +35,7 @@ who post every day for 90 days. Most quit in week 3.
    already picked a side have to stay to the end.
 6. **End on "Am I wrong?" or a part 2 cliffhanger.** No like/subscribe line. The question
    *is* the call to action.
-7. **55–65 seconds** (150–190 words).
+7. **About 60–66 seconds** (165–185 words).
 
 The first 33 stories (wholesome, creepy, twist endings) are kept in `stories/archive/`
 and are never re-rendered.
@@ -144,8 +144,22 @@ usually "No"; realistic fake footage of real-looking people or events is "Yes") 
 
 ## 6. Writing new stories (the real skill)
 
-Copy a file in `stories/`, change the `id` (next number, e.g. `036-...`), title, hook,
+Copy a file in `stories/`, change the `id` (next number, e.g. `041-...`), title, hook,
 story, tags. Finished or retired stories go in `stories/archive/` (never rendered).
+
+### Writing standard (every story)
+- **The first line opens a question it doesn't answer.** Hold the secret or twist until the
+  **last 2–3 lines**.
+- **Short spoken sentences**, often 2–6 words. One simple conflict. Few numbers.
+- **A new turn every 2–3 sentences.**
+- **Premises young viewers live:** siblings, parents, stepparents, school, friends, gaming.
+- **End on the reveal or a pick-a-side question, never a lesson.** No like/subscribe line.
+- **165–185 words**, so most videos clear 60 seconds.
+
+Examples: `stories/036`–`040`. Rotate these five styles in each batch: a sibling betrayal
+with a hidden secret (036), a strict parent/stepparent with a reversal (037), an exposed
+secret at a family table (038), family money drama (039), malicious compliance at work or
+school (040).
 
 **Story types** (pick conflicts that split viewers on who's right; no wholesome or creepy
 for now):
@@ -158,15 +172,15 @@ for now):
 
 **Structure:**
 1. **Title card (`hook`)**: the conflict in one first-person sentence, **12 words max**.
-2. **First spoken line**: the most shocking *specific* detail (an amount, a place, an exact
-   quote), not a summary.
+2. **First spoken line**: opens a question it doesn't answer ("He didn't know what I'd
+   hidden inside it.").
 3. **Setup in 2 sentences.**
 4. **A but/so chain**: every 2–3 sentences, a new problem or reveal ("But…", "So…").
-   Never "and then".
+   Never "and then". Keep the real secret for the last 2–3 lines.
 5. **One flip around 30 seconds** that changes who seems in the wrong.
-6. **End on a question that splits viewers** ("Am I wrong?") **or a part 2 cliffhanger.**
-   No like/subscribe line.
-7. **150–190 words** (about 55–65 seconds). Original and fictional, no real names or brands.
+6. **End on the reveal, a question that splits viewers** ("Do I drop it?") **or a part 2
+   cliffhanger.** Never a lesson. No like/subscribe line.
+7. **165–185 words** (about 60–66 seconds). Original and fictional, no real names or brands.
    `upload.txt` already says the story is fiction.
 
 **Voice:** genre tags pick the voice. Set `"voice"` in the JSON so it matches the
@@ -174,13 +188,16 @@ narrator: `en-US-AvaMultilingualNeural` (female), `en-US-BrianMultilingualNeural
 `en-US-AndrewMultilingualNeural` (male).
 
 **Prompt to give Claude (or any AI) for a batch, then edit what comes back:**
-> Write 7 original, fictional first-person stories for narrated 55–65 second Shorts,
-> 150–190 words each, simple spoken English. Types: "am I wrong?" dilemmas, petty revenge,
+> Write 7 original, fictional first-person stories for narrated 60–66 second Shorts,
+> 165–185 words each, in short spoken sentences (often 2–6 words), one simple conflict,
+> few numbers, mostly about siblings, parents, stepparents, school, friends or gaming. Types: "am I wrong?" dilemmas, petty revenge,
 > family/relationship drama, confessions, entitled people, malicious compliance; each must
-> split viewers on who's right. Open with the most shocking specific detail, set up in 2
+> split viewers on who's right. Open with a line that raises a question it doesn't answer
+> and hold the secret until the last 2–3 lines. Set up in 2
 > sentences, then a but/so chain with a new problem or reveal every 2–3 sentences (never
 > "and then"), one flip around 30 seconds that changes who seems in the wrong, and end on
-> "Am I wrong?" or a part 2 cliffhanger. No like/subscribe line, no real names or brands.
+> the reveal, a pick-a-side question or a part 2 cliffhanger, never a lesson. No like/subscribe
+> line, no real names or brands.
 > For each, also give: a title under 70 characters, a title card (the conflict in one
 > first-person sentence, 12 words max), 5 tags, a narrator voice, and a pinned-comment
 > question. Output as JSON matching this example: <paste one file from stories/>
