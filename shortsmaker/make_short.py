@@ -119,21 +119,37 @@ def _espeak_tts(text, wav_path):
     return words
 
 
+# If a voice keeps failing, try another voice of the same gender before giving up.
+VOICE_FALLBACKS = {
+    "en-US-AndrewMultilingualNeural": ["en-US-BrianMultilingualNeural", "en-US-GuyNeural"],
+    "en-US-BrianMultilingualNeural": ["en-US-AndrewMultilingualNeural", "en-US-GuyNeural"],
+    "en-US-AvaMultilingualNeural": ["en-US-EmmaMultilingualNeural", "en-US-JennyNeural"],
+    "en-US-ChristopherNeural": ["en-US-GuyNeural", "en-US-BrianMultilingualNeural"],
+}
+
+
 def narrate(text, voice, rate, workdir):
+    import time
     text = clean_for_speech(text)
     mp3 = workdir / "voice.mp3"
-    try:
-        words = asyncio.run(_edge_tts(text, voice, rate, mp3))
-        if not words or mp3.stat().st_size < 1000:
-            raise RuntimeError("edge-tts returned no audio")
-        print("  voice: edge-tts", voice)
-        return mp3, words
-    except Exception as e:  # noqa: BLE001
-        if not shutil.which("espeak-ng"):
-            raise SystemExit(f"edge-tts failed ({e}) and espeak-ng is not installed.")
-        print(f"  voice: edge-tts unavailable ({type(e).__name__}); using espeak-ng fallback")
-        wav = workdir / "voice.wav"
-        return wav, _espeak_tts(text, wav)
+    errors = []
+    for v in [voice] + VOICE_FALLBACKS.get(voice, []):
+        for attempt in range(3):
+            try:
+                words = asyncio.run(_edge_tts(text, v, rate, mp3))
+                if not words or mp3.stat().st_size < 1000:
+                    raise RuntimeError("edge-tts returned no audio")
+                note = "" if v == voice else f" (fallback: {voice} failed)"
+                print("  voice: edge-tts", v + note)
+                return mp3, words
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{v} try {attempt + 1}: {e}")
+                time.sleep(3 * (attempt + 1))
+    if not shutil.which("espeak-ng"):
+        raise RuntimeError("edge-tts failed for every voice:\n    " + "\n    ".join(errors))
+    print(f"  voice: edge-tts unavailable ({errors[-1]}); using espeak-ng fallback")
+    wav = workdir / "voice.wav"
+    return wav, _espeak_tts(text, wav)
 
 
 # --------------------------------------------------------------------------- captions
@@ -488,19 +504,27 @@ def main():
         print(f"  done: {video}")
         return
 
+    failed = []
     for p in args.stories:
         story = json.loads(p.read_text())
         out_dir = ROOT / "out" / story["id"]
         if (out_dir / "video.mp4").exists() and not args.force:
             print(f"[skip] {story['id']} (already rendered; --force to redo)")
             continue
-        print(f"[short] {story['id']}")
+        print(f"[short] {story['id']}", flush=True)
         seed = sum(map(ord, story["id"]))
         random.seed(seed)
-        video, dur = render(story["story"], story.get("hook", ""), out_dir, 1080, 1920,
-                            args.voice or voice_for(story), args.rate, seed=seed)
+        try:
+            video, dur = render(story["story"], story.get("hook", ""), out_dir, 1080, 1920,
+                                args.voice or voice_for(story), args.rate, seed=seed)
+        except (Exception, SystemExit) as e:  # keep going; report at the end
+            print(f"  FAILED: {e}", flush=True)
+            failed.append(story["id"])
+            continue
         write_upload_sheet(story, out_dir, dur)
-        print(f"  done: {video}")
+        print(f"  done: {video}", flush=True)
+    if failed:
+        raise SystemExit(f"{len(failed)} story(s) failed: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

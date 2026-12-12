@@ -71,11 +71,14 @@ jobs:
           echo "files=$files" >> "$GITHUB_OUTPUT"
           echo "Rendering: $files"
       - name: Render Shorts
+        env:
+          PYTHONUNBUFFERED: "1"
         run: python shortsmaker/make_short.py ${{ steps.pick.outputs.files }}
       - name: Render long compilation
         if: ${{ github.event.inputs.long == 'true' }}
         run: python shortsmaker/make_short.py --long ${{ steps.pick.outputs.files }}
       - uses: actions/upload-artifact@v4
+        if: always()   # upload whatever rendered, even if one story failed
         with:
           name: videos
           path: out/
